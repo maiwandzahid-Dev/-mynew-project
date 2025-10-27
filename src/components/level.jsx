@@ -96,11 +96,10 @@ export default function MidLevelPricing() {
         {cards.map((card, i) => {
           const isHighlight = i === highlightIndex;
           const small = level === "Junior" && i !== 0;
-
           return (
             <div
               key={card.role}
-              className={`card relative bg-[#1e2a2e] rounded-xl p-6 w-full sm:w-[270px] md:w-[300px] transition-all duration-500 ${
+              className={`card relative bg-[#1e2a2e] rounded-xl p-6 w-full sm:w-[270px] transition-all duration-500 ${
                 isHighlight ? "highlight border-2 border-orange-500" : ""
               } ${small ? "opacity-60 scale-95" : ""}`}
             >

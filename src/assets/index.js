@@ -50,9 +50,7 @@ import cer from "./cer.png"
 import backtag from "./backtag.png"
 import step from "./step.png"
 import le from "./le.png"
-
 import star from "./star.png"
-import Payment from "./Payment.png"
 import Examination from "./Examination.png"
 import question from "./question.png"
 import foot from "./foot.png"
@@ -67,7 +65,6 @@ import Annotation3 from "./Annotation3.png"
 
 export{
     star,
-    Payment,
     question,
     Examination,
     foot,

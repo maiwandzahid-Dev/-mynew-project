@@ -1,49 +1,83 @@
 import React from "react";
-import { certification04, foot } from "../assets";
-// ===================== Full Responsiv==================================>
+import { Footere, Learning } from "./FotterData";
+
 export default function Footer() {
   return (
-    <div className="bg-black text-gray-400">
-      {/* Main Footer Section */}
-      <div className="w-full py-10 px-6 md:px-16">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-10 md:gap-20">
-          
-          {/* Left Section */}
-          <div className="flex flex-col items-start">
-            <img className="w-10" src={certification04} alt="logo" />
-            <p className="mt-6 text-sm">Reach out on Social Media</p>
-            <img className="w-56 mt-3" src={foot} alt="social media" />
-          </div>
+    <div className="mt-20">
 
-          {/* Right Section */}
-          <div className="flex flex-col sm:flex-row gap-10 sm:gap-20">
-            <ul className="space-y-2 text-sm">
-              <li className="hover:text-white cursor-pointer">Steps to Certification</li>
-              <li className="hover:text-white cursor-pointer">Certificates</li>
-              <li className="hover:text-white cursor-pointer">Pricing</li>
-              <li className="hover:text-white cursor-pointer">Cast your Vote</li>
-            </ul>
+      {/* ---------------------- Learning Section ---------------------- */}
+      <div className="flex justify-center mb-10 px-4">
+        {Learning.map((i, idx) => (
+          <div
+            key={idx}
+            className="w-full max-w-6xl bg-sky-500 p-6 md:p-10 rounded-2xl text-white flex flex-col md:flex-row justify-between items-center gap-8"
+          >
+            <div className="text-center md:text-left">
+              <h1 className="text-[20px] md:text-[24px] font-semibold mb-1">{i.h1}</h1>
+              <p className="font-semibold mb-5">{i.p}</p>
+              <button className="bg-white text-sky-700 py-2 px-6 rounded-full font-semibold shadow hover:bg-sky-800 hover:text-white transition-all">
+                {i.button}
+              </button>
+            </div>
 
-            <ul className="space-y-2 text-sm">
-              <li className="hover:text-white cursor-pointer">Contact Us</li>
-              <li className="hover:text-white cursor-pointer">Terms & Conditions</li>
-              <li className="hover:text-white cursor-pointer">Privacy Policy</li>
-              <li className="hover:text-white cursor-pointer">Cast Vote</li>
-              <li className="hover:text-white cursor-pointer">Help Center</li>
-              <li className="hover:text-white cursor-pointer">Blog</li>
-            </ul>
+            <img src={i.img} alt="" className="w-40 sm:w-52 md:w-64" />
           </div>
-        </div>
+        ))}
       </div>
 
-      {/* Bottom Bar */}
-      <div className="w-full bg-sky-400 py-3 px-4 text-black text-xs md:text-sm">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-2 md:gap-0">
-          <p>
-            React Certification <span className="text-[10px]">TM</span> © Powered by{" "}
-            <span className="font-bold">Certificates.dev</span>
-          </p>
-          <p>BitterBrains Inc Certificates.dev</p>
+      {/* ---------------------- Footer Content ---------------------- */}
+      <div className="bg-slate-300 py-10 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto bg-white rounded-xl p-8 sm:p-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 shadow">
+
+          {Footere.map((i, idx) => (
+            <div key={idx} className="space-y-4">
+
+              {/* Paragraph Top */}
+              {i.p2 && <p className="text-sm">{i.p2}</p>}
+
+              {/* Social Icons */}
+              <div className="flex gap-3">
+                {i.img1 && <img className="w-5 cursor-pointer" src={i.img1} alt="" />}
+                {i.img2 && <img className="w-5 cursor-pointer" src={i.img2} alt="" />}
+                {i.img3 && <img className="w-5 cursor-pointer" src={i.img3} alt="" />}
+                {i.img4 && <img className="w-5 cursor-pointer" src={i.img4} alt="" />}
+              </div>
+
+              {/* Description */}
+              {i.p1 && <p className="text-sm">{i.p1}</p>}
+
+              {/* Logo */}
+              {i.img5 && <img className="w-20" src={i.img5} alt="" />}
+
+              {/* List Section */}
+              <ul className="space-y-2 text-sm">
+
+                {i.li1 && <li>{i.li1}</li>}
+                {i.li2 && <li>{i.li2}</li>}
+                {i.li3 && <li>{i.li3}</li>}
+                {i.li4 && <li>{i.li4}</li>}
+                {i.li5 && <li>{i.li5}</li>}
+
+                {/* Custom Row 1 */}
+                {i.li41 && (
+                  <li className="flex items-center gap-2">
+                    {i.img0 && <img className="w-5" src={i.img0} alt="" />}
+                    {i.li41}
+                  </li>
+                )}
+
+                {/* Custom Row 2 */}
+                {i.li51 && (
+                  <li className="flex items-center gap-2">
+                    {i.img10 && <img className="w-5" src={i.img10} alt="" />}
+                    {i.li51}
+                  </li>
+                )}
+
+              </ul>
+            </div>
+          ))}
+
         </div>
       </div>
     </div>

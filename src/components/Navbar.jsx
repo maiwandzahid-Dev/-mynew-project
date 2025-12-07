@@ -1,110 +1,86 @@
 import React, { useState } from "react";
-//===================== Full Responsiv =====================>//
-import { navLinks } from "../constants/index";
-import { certification04, night } from "../assets/index";
+import { button, Data } from "./NavbarData";
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
 
   return (
-    <nav className="flex items-center justify-between px-6 py-4 bg-gray-900 text-white relative">
-      {/* Left Logo */}
-      <div className="flex items-center space-x-2">
-        <img src={certification04} alt="Logo" className="w-10 h-10" />
-      </div>
+    <div>
+      {/* NAVBAR */}
+      <div className="flex justify-between items-center px-5 md:px-14  fixed top-0 left-0 w-full z-50  bg-white shadow">
 
-      {/* Hamburger button (for mobile) */}
-      <div className="md:hidden">
+        {/* LEFT SIDE */}
+        {Data.map((i, idx) => {
+          return (
+            <div key={idx}>
+              <img src={i.image} alt="" className="w-28 md:w-auto " />
+
+              {/* Desktop Menu */}
+              <ul className="hidden md:flex gap-10 mt-2">
+                <li className="hover:text-sky-500 cursor-pointer hover:font-semibold">{i.li1}</li>
+                <li className="hover:text-sky-500 cursor-pointer hover:font-semibold">{i.li2}</li>
+                <li className="hover:text-sky-500 cursor-pointer hover:font-semibold">{i.li3}</li>
+                <li className="hover:text-sky-500 cursor-pointer hover:font-semibold">{i.li4}</li>
+                <li className="hover:text-sky-500 cursor-pointer hover:font-semibold">{i.li5}</li>
+              </ul>
+            </div>
+          );
+        })}
+
+        {/* Desktop Buttons */}
+        <div className="hidden md:flex">
+          {button.map((i, idx) => {
+            return (
+              <div key={idx} className="flex gap-5">
+                <button className="border border-gray-400 py-2 px-5 rounded-full hover:bg-sky-500 transition-all">
+                  {i.button1}
+                </button>
+                <button className="py-2 px-5 rounded-full bg-sky-500 hover:bg-sky-600 text-white transition-all">
+                  {i.button2}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Mobile Menu Button (Same Position Always) */}
         <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="focus:outline-none"
+          className="md:hidden text-3xl"
+          onClick={() => setOpen(!open)}
         >
-          <svg
-            className="w-7 h-7 text-white"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            {isOpen ? (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            ) : (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            )}
-          </svg>
+          {open ? "✖" : "☰"}
         </button>
+
       </div>
 
-      {/* Middle Nav Links (Desktop) */}
-      <ul className="hidden md:flex items-center space-x-8">
-        {navLinks.map((link) => (
-          <li key={link.id}>
-            {link.external ? (
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-sky-400 transition"
-              >
-                {link.label} ↗
-              </a>
-            ) : (
-              <a href={link.href} className="hover:text-sky-400 transition">
-                {link.label}
-              </a>
-            )}
-          </li>
-        ))}
-      </ul>
+      {/* MOBILE MENU */}
+      {open && (
+        <div className="md:hidden bg-white px-5 py-5 shadow-lg">
 
-      {/* Right Side (Desktop buttons) */}
-      <div className="hidden md:flex items-center space-x-4">
-        <button className="px-5 py-2 rounded-lg bg-sky-400 text-black font-semibold hover:bg-sky-500 transition">
-          Buy Now
-        </button>
-        <button className="flex items-center justify-center h-10 rounded-full transition">
-          <img src={night} alt="Dark Mode" className="h-8" />
-        </button>
-      </div>
-
-      {/* Mobile Menu (Dropdown) */}
-      {isOpen && (
-        <div className="absolute top-16 left-0 w-full bg-gray-900 border-t border-gray-700 md:hidden flex flex-col items-center space-y-4 py-4 z-50">
-          {navLinks.map((link) => (
-            <a
-              key={link.id}
-              href={link.href}
-              className="text-white hover:text-sky-400 transition"
-              target={link.external ? "_blank" : "_self"}
-              rel="noopener noreferrer"
-              onClick={() => setIsOpen(false)}
-            >
-              {link.label}
-              {link.external && " ↗"}
-            </a>
+          {/* Mobile List */}
+          {Data.map((i, idx) => (
+            <ul key={idx} className="flex flex-col gap-4 mt-5">
+              <li className="hover:text-sky-500 cursor-pointer">{i.li1}</li>
+              <li className="hover:text-sky-500 cursor-pointer">{i.li2}</li>
+              <li className="hover:text-sky-500 cursor-pointer">{i.li3}</li>
+              <li className="hover:text-sky-500 cursor-pointer">{i.li4}</li>
+              <li className="hover:text-sky-500 cursor-pointer">{i.li5}</li>
+            </ul>
           ))}
 
-          <button className="px-5 py-2 rounded-lg bg-sky-400 text-black font-semibold hover:bg-sky-500 transition">
-            Buy Now
-          </button>
-
-          <button className="flex items-center justify-center h-10 rounded-full transition">
-            <img src={night} alt="Dark Mode" className="h-8" />
-          </button>
+          {/* Buttons */}
+          {button.map((i, idx) => (
+            <div key={idx} className="flex flex-col gap-4 mt-5">
+              <button className="border border-gray-400 py-2 px-5 rounded-full hover:bg-sky-500 transition">
+                {i.button1}
+              </button>
+              <button className="py-2 px-5 rounded-full bg-sky-500 hover:bg-sky-600 text-white transition">
+                {i.button2}
+              </button>
+            </div>
+          ))}
         </div>
       )}
-    </nav>
+    </div>
   );
-};
-
-export default Navbar;
+}
